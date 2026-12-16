@@ -1,28 +1,22 @@
-# TrafficClaw
+# UniT
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](#license)
-[![Hugging Face Model](https://img.shields.io/badge/Hugging%20Face-TrafficClaw--Qwen--8B-yellow.svg)](https://huggingface.co/TrafficClaw/TrafficClaw-Qwen-8B)
-```
- ████████╗██████╗  █████╗ ███████╗███████╗██╗ ██████╗
- ╚══██╔══╝██╔══██╗██╔══██╗██╔════╝██╔════╝██║██╔════╝
-    ██║   ██████╔╝███████║█████╗  █████╗  ██║██║     
-    ██║   ██╔══██╗██╔══██║██╔══╝  ██╔══╝  ██║██║     
-    ██║   ██║  ██║██║  ██║██║     ██║     ██║╚██████╗
-    ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝     ╚═╝ ╚═════╝
-     
-   ██████╗██╗      █████╗ ██╗    ██╗
-  ██╔════╝██║     ██╔══██╗██║    ██║
-  ██║     ██║     ███████║██║ █╗ ██║
-  ██║     ██║     ██╔══██║██║███╗██║
-  ╚██████╗███████╗██║  ██║╚███╔███╔╝
-   ╚═════╝╚══════╝╚═╝  ╚═╝ ╚══╝╚══╝
+[![Hugging Face Model](https://img.shields.io/badge/Hugging%20Face-UniT--Qwen--8B-yellow.svg)](https://huggingface.co/TrafficClaw/TrafficClaw-Qwen-8B)
+
+```text
+██╗   ██╗          ██╗ ████████╗
+██║   ██║          ╚═╝ ╚══██╔══╝
+██║   ██║ ███████╗ ██╗    ██║
+██║   ██║ ██╔══██║ ██║    ██║
+╚██████╔╝ ██║  ██║ ██║    ██║
+ ╚═════╝  ╚═╝  ╚═╝ ╚═╝    ╚═╝
 ```
 
-TrafficClaw is a generalizable LLM agent for unified urban traffic control in a physically grounded SUMO environment. It moves beyond isolated traffic-control tasks by exposing coupled dynamics among traffic signals, freeways, ramps, public transit, and taxi services, then uses executable spatiotemporal reasoning, persistent memory, and agentic reinforcement learning to optimize system-level mobility.
+UniT is a generalizable LLM agent for unified urban traffic control in a physically grounded SUMO environment. It moves beyond isolated traffic-control tasks by exposing coupled dynamics among traffic signals, freeways, ramps, public transit, and taxi services, then uses executable spatiotemporal reasoning, persistent memory, and agentic reinforcement learning to optimize system-level mobility.
 
 This repository contains the simulation environment, control modules, LLM-agent runtime, and VeRL-based agentic RL integration used in our paper:
 
-> TrafficClaw: A Generalizable LLM Agent in the Unified Physical Environment for Urban Traffic Control.
+> UniT: A Generalizable LLM Agent for Urban Traffic Control in the Unified Urban Environment
 
 ## Highlights
 
@@ -38,7 +32,7 @@ This repository contains the simulation environment, control modules, LLM-agent 
 
 ## Framework
 
-TrafficClaw is organized around three components.
+UniT is organized around three components.
 
 1. Unified Traffic Environment
 
@@ -50,7 +44,7 @@ TrafficClaw is organized around three components.
 
 3. System-Level Training
 
-   TrafficClaw is first initialized with diverse multi-task trajectories, then optimized with agentic RL under rewards that combine system efficiency and cross-subsystem coordination quality.
+   UniT is first initialized with diverse multi-task trajectories, then optimized with agentic RL under rewards that combine system efficiency and cross-subsystem coordination quality.
 
 ```text
 Traffic observations + task query
@@ -112,7 +106,7 @@ Static resources include network graphs, infrastructure dictionaries, current co
 ## Repository Layout
 
 ```text
-TrafficClaw/
+UniT/
 |-- agent_tools/                  # Tool/data schemas exposed to the LLM agent
 |-- control_config/               # Generated or default control configurations
 |-- control_modules/              # Control modules and registry
@@ -144,7 +138,7 @@ pip install -r requirements.txt
 
 ### 2. Install SUMO
 
-TrafficClaw is tested with SUMO 1.20.0. The `requirements.txt` pins `traci==1.20.0` and `sumolib==1.20.0`, and the SUMO binaries (`sumo`, `duarouter`, etc.) must also be available on `PATH`.
+UniT is tested with SUMO 1.20.0. The `requirements.txt` pins `traci==1.20.0` and `sumolib==1.20.0`, and the SUMO binaries (`sumo`, `duarouter`, etc.) must also be available on `PATH`.
 
 Build SUMO 1.20.0 from the official GitHub repository. The SUMO documentation recommends cloning with `--recursive` so submodules are available.
 
@@ -231,13 +225,9 @@ For custom OpenAI-compatible endpoints, pass `--base-url`.
 
 ### 4. Pretrained model
 
-Our post-trained TrafficClaw-Qwen-8B model is available on Hugging Face:
+[Download the post-trained UniT model (8B) on Hugging Face](https://huggingface.co/TrafficClaw/TrafficClaw-Qwen-8B).
 
-```text
-https://huggingface.co/TrafficClaw/TrafficClaw-Qwen-8B
-```
-
-You can use `TrafficClaw/TrafficClaw-Qwen-8B` as the model repository path when loading the pretrained model with Hugging Face-compatible tooling.
+Use `TrafficClaw/TrafficClaw-Qwen-8B` as the model ID with Hugging Face tooling.
 
 ## Environment Data
 
@@ -253,10 +243,10 @@ The dataset is public and contains the project `Data/` directory. Its main conte
 - `Data/sumo_config_highway/`: highway-speed-limit scenarios for Brooklyn, Manhattan, and Queens.
 - Each region contains SUMO config files, network XML, OSM/PBF source files, routes, OD matrices, TAZ files, public-transit stops/flows, taxi demand/fleet files, and cached static/runtime network metadata.
 
-Download only the `Data/` tree into the TrafficClaw repository root:
+Download only the `Data/` tree into the UniT repository root:
 
 ```bash
-cd /path/to/TrafficClaw
+cd /path/to/UniT
 pip install -U "huggingface_hub[cli]"
 hf download TrafficClaw/TrafficClaw-Env-Data \
   --repo-type dataset \
@@ -266,11 +256,11 @@ hf download TrafficClaw/TrafficClaw-Env-Data \
 
 ## Quick Start
 
-The recommended way to run TrafficClaw is the built-in terminal UI. You do not need to assemble long CLI commands for everyday experiments.
+The recommended way to run UniT is the built-in terminal UI. You do not need to assemble long CLI commands for everyday experiments.
 
-### TrafficClaw TUI (OpenClaw-style interactive mode)
+### UniT TUI (OpenClaw-style interactive mode)
 
-TrafficClaw can run like [OpenClaw](https://github.com/openclaw/openclaw) in **TUI mode**: one terminal session to configure the agent, start a long-horizon SUMO run, watch checkpoint progress, and send new instructions while the simulation is still running. Instead of editing shell scripts between checkpoints, you steer the traffic-control agent interactively from the same prompt.
+UniT can run like [OpenClaw](https://github.com/openclaw/openclaw) in **TUI mode**: one terminal session to configure the agent, start a long-horizon SUMO run, watch checkpoint progress, and send new instructions while the simulation is still running. Instead of editing shell scripts between checkpoints, you steer the traffic-control agent interactively from the same prompt.
 
 **Launch:**
 
@@ -325,7 +315,7 @@ After the summary screen, confirm to start. The TUI delegates to the same runner
 
 ## GRPO Training with VeRL
 
-TrafficClaw includes a VeRL integration for agentic GRPO training. The training flow uses:
+UniT includes a VeRL integration for agentic GRPO training. The training flow uses:
 
 - `verl/deepcity_test/create_deepcity_dataset.py` to create trigger datasets.
 - `verl/deepcity_test/deepcity_interaction_config.yaml` to configure SUMO environments, control modules, rewards, and validation.
@@ -463,7 +453,7 @@ tensorboard --logdir checkpoints/deepcity
 
 ## Evaluation Setup
 
-The paper evaluates TrafficClaw on Manhattan, Queens, and Brooklyn with SUMO-based 24-hour simulations. Manhattan and Queens are used for training/evaluation settings, while Brooklyn is reserved for cross-region transfer.
+The paper evaluates UniT on Manhattan, Queens, and Brooklyn with SUMO-based 24-hour simulations. Manhattan and Queens are used for training/evaluation settings, while Brooklyn is reserved for cross-region transfer.
 
 Training tasks include:
 
@@ -504,4 +494,4 @@ Most runners expose common options:
 
 ## License
 
-The project code and post-trained TrafficClaw model are released under the MIT License. Third-party models, datasets, simulators, and baseline systems remain governed by their respective licenses and terms of use.
+The project code and post-trained UniT model are released under the MIT License. Third-party models, datasets, simulators, and baseline systems remain governed by their respective licenses and terms of use.
